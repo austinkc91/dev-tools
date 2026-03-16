@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Encoder/Decoder Online Free - Encode & Decode Text Instantly</title>
+    <meta name="description" content="Free online Base64 encoder and decoder. Convert text to Base64 and Base64 back to text instantly in your browser. Supports UTF-8 encoding.">
+    <link rel="canonical" href="https://austinkc91.github.io/dev-tools/base64-encoder.html">
+    <meta property="og:title" content="Base64 Encoder/Decoder Online Free">
+    <meta property="og:description" content="Free online Base64 encoder and decoder. Convert text to Base64 and back instantly in your browser.">
+    <meta property="og:url" content="https://austinkc91.github.io/dev-tools/base64-encoder.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://austinkc91.github.io/dev-tools/og-base64-encoder.png">
+    <meta name="keywords" content="base64 encode, base64 decode, base64 encoder, text to base64, base64 to text, base64 converter, base64 online">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Base64 Encoder/Decoder Online Free",
+        "url": "https://austinkc91.github.io/dev-tools/base64-encoder.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free online Base64 encoder and decoder. Convert text to Base64 and Base64 back to text instantly."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is Base64 encoding?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Base64 is a binary-to-text encoding scheme that converts binary data into a set of 64 printable ASCII characters (A-Z, a-z, 0-9, +, /). It is commonly used to embed binary data like images in HTML/CSS, transmit data in URLs, encode email attachments, and store binary data in JSON or XML." }
+            },
+            {
+                "@type": "Question",
+                "name": "Is Base64 encoding the same as encryption?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. Base64 is an encoding scheme, not encryption. Anyone can decode Base64 data without a key. It is designed to make binary data safe for text-based systems, not to protect sensitive information. Never use Base64 as a security measure for passwords or secrets." }
+            },
+            {
+                "@type": "Question",
+                "name": "Why does Base64 encoding increase data size?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Base64 encoding represents every 3 bytes of input as 4 ASCII characters, resulting in approximately 33% larger output. This overhead is the tradeoff for being able to safely transmit binary data through text-only channels like email, JSON, and URL parameters." }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I decode Base64 in JavaScript?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Use the built-in atob() function to decode Base64 to a string: let decoded = atob('SGVsbG8gV29ybGQ='); // 'Hello World'. For encoding, use btoa(): let encoded = btoa('Hello World'); // 'SGVsbG8gV29ybGQ='. For Unicode text, use TextEncoder/TextDecoder with Uint8Array conversion." }
+            },
+            {
+                "@type": "Question",
+                "name": "What are common uses of Base64 encoding?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Common uses include embedding small images as data URIs in HTML/CSS, encoding file attachments in email (MIME), transmitting binary data in JSON APIs, encoding authentication credentials in HTTP Basic Auth headers, and storing binary blobs in text-based configuration files." }
+            }
+        ]
+    }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
+        a { color: #e94560; text-decoration: none; } a:hover { text-decoration: underline; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        header { background: #16213e; border-bottom: 2px solid #0f3460; padding: 16px 0; }
+        header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.2rem; font-weight: 700; color: #fff; } .logo span { color: #e94560; }
+        nav a { color: #aaa; margin-left: 18px; font-size: 0.9rem; } nav a:hover { color: #e94560; }
+        .hero { text-align: center; padding: 48px 0 32px; }
+        h1 { font-size: 2rem; color: #fff; margin-bottom: 12px; }
+        .hero p { font-size: 1.1rem; color: #aaa; max-width: 600px; margin: 0 auto; }
+        .tool-card { background: #16213e; border-radius: 12px; padding: 24px; margin-bottom: 32px; border: 1px solid #0f3460; }
+        .tool-row { display: flex; gap: 16px; flex-wrap: wrap; }
+        .tool-col { flex: 1; min-width: 260px; }
+        .tool-col label { display: block; font-size: 0.85rem; color: #aaa; margin-bottom: 6px; font-weight: 600; }
+        textarea { width: 100%; min-height: 180px; background: #1a1a2e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; font-family: 'Courier New', monospace; font-size: 0.85rem; resize: vertical; }
+        .btn-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; justify-content: center; }
+        .btn { background: #e94560; color: #fff; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; } .btn:hover { opacity: 0.88; }
+        .btn-secondary { background: #0f3460; }
+        .arrow-btn { background: #0f3460; color: #e94560; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 1.2rem; font-weight: 700; } .arrow-btn:hover { background: #e94560; color: #fff; }
+        .info-bar { display: flex; justify-content: space-between; color: #666; font-size: 0.8rem; margin-top: 6px; }
+        .error-msg { color: #e94560; font-size: 0.85rem; margin-top: 6px; min-height: 1.2em; text-align: center; }
+        .seo-content { padding: 32px 0; }
+        .seo-content h2 { font-size: 1.4rem; color: #fff; margin-bottom: 12px; }
+        .seo-content p, .seo-content li { color: #bbb; margin-bottom: 10px; }
+        .seo-content ul { padding-left: 20px; }
+        .faq-section { padding: 24px 0 40px; }
+        .faq-section h2 { font-size: 1.4rem; color: #fff; margin-bottom: 16px; }
+        .faq { background: #16213e; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; border: 1px solid #0f3460; }
+        .faq h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+        .faq p { font-size: 0.9rem; color: #bbb; }
+        footer { background: #16213e; border-top: 2px solid #0f3460; padding: 28px 0; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 14px; }
+        .footer-links a { color: #aaa; font-size: 0.85rem; } .footer-links a:hover { color: #e94560; }
+        .footer-meta { color: #666; font-size: 0.8rem; }
+        .privacy-badge { display: inline-block; background: #0f3460; color: #aaa; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; margin-top: 10px; }
+        .cta-banner { background: #0f3460; border-radius: 10px; padding: 24px; text-align: center; margin: 24px 0; }
+        .cta-banner h2 { color: #fff; font-size: 1.2rem; margin-bottom: 8px; }
+        .cta-banner p { color: #aaa; margin-bottom: 14px; }
+        @media (max-width: 600px) { h1 { font-size: 1.5rem; } textarea { min-height: 140px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><span>Dev</span>Tools</div>
+            <nav>
+                <a href="https://austinkc91.github.io/dev-tools/">All Tools</a>
+                <a href="json-formatter.html">JSON Formatter</a>
+                <a href="regex-tester.html">Regex Tester</a>
+                <a href="color-picker.html">Color Picker</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Base64 Encoder/Decoder Online Free</h1>
+            <p>Encode text to Base64 or decode Base64 back to text instantly. Runs entirely in your browser.</p>
+        </section>
+
+        <section class="tool-card">
+            <div class="tool-row">
+                <div class="tool-col">
+                    <label>Plain Text</label>
+                    <textarea id="textInput" placeholder="Enter plain text here...&#10;&#10;Hello World!"></textarea>
+                    <div class="info-bar">
+                        <span id="textLen">0 characters</span>
+                        <span id="textBytes">0 bytes</span>
+                    </div>
+                </div>
+                <div class="tool-col">
+                    <label>Base64 Encoded</label>
+                    <textarea id="base64Input" placeholder="Enter Base64 string here...&#10;&#10;SGVsbG8gV29ybGQh"></textarea>
+                    <div class="info-bar">
+                        <span id="b64Len">0 characters</span>
+                        <span id="b64Ratio">1.33x ratio</span>
+                    </div>
+                </div>
+            </div>
+            <div class="error-msg" id="errorMsg"></div>
+            <div class="btn-row">
+                <button class="btn" onclick="encodeB64()">Encode &rarr;</button>
+                <button class="btn btn-secondary" onclick="decodeB64()">&larr; Decode</button>
+                <button class="btn btn-secondary" onclick="copyEncoded()">Copy Base64</button>
+                <button class="btn btn-secondary" onclick="copyDecoded()">Copy Text</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+            </div>
+        </section>
+
+        <div class="cta-banner">
+            <h2>Explore the Full Developer Tools Suite</h2>
+            <p>JSON formatter, regex tester, color picker, gradient generator, and more.</p>
+            <a href="https://austinkc91.github.io/dev-tools/" class="btn">Open Full Dev Tools Suite</a>
+        </div>
+
+        <section class="seo-content">
+            <h2>What is Base64 Encoding and When Do You Need It?</h2>
+            <p>Base64 is a binary-to-text encoding scheme that converts data into a set of 64 printable ASCII characters. It was originally designed to safely transmit binary data through systems that only handle text, such as email protocols and URL parameters. Today, Base64 is everywhere in web development, from embedding images as data URIs in CSS to encoding API authentication tokens.</p>
+            <p>Our free online Base64 encoder and decoder handles the conversion instantly in your browser. Paste plain text and get the Base64-encoded version, or paste a Base64 string to decode it back to readable text. The tool supports full UTF-8 encoding, so it works correctly with international characters, emojis, and special symbols.</p>
+            <h2>Common Use Cases</h2>
+            <ul>
+                <li><strong>Data URIs</strong> — Embed small images or fonts directly in HTML/CSS without separate HTTP requests</li>
+                <li><strong>API Authentication</strong> — HTTP Basic Auth encodes credentials as Base64 in the Authorization header</li>
+                <li><strong>Email Attachments</strong> — MIME encoding uses Base64 to attach files to email messages</li>
+                <li><strong>JSON Payloads</strong> — Safely include binary data inside JSON objects as Base64 strings</li>
+                <li><strong>JWT Tokens</strong> — JSON Web Tokens use Base64URL encoding for their header and payload segments</li>
+            </ul>
+            <p>One important note: Base64 is <strong>not encryption</strong>. It is a reversible encoding that anyone can decode. Never use Base64 to protect sensitive data like passwords or API keys. For security, use proper encryption algorithms instead. Base64 is purely a data formatting tool for making binary data text-safe.</p>
+        </section>
+
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq"><h3>What is Base64 encoding?</h3><p>Base64 is a binary-to-text encoding scheme that converts binary data into a set of 64 printable ASCII characters (A-Z, a-z, 0-9, +, /). It is commonly used to embed binary data in HTML/CSS, transmit data in URLs, encode email attachments, and store binary data in JSON or XML.</p></div>
+            <div class="faq"><h3>Is Base64 encoding the same as encryption?</h3><p>No. Base64 is an encoding scheme, not encryption. Anyone can decode Base64 data without a key. It is designed to make binary data safe for text-based systems, not to protect sensitive information. Never use Base64 as a security measure for passwords or secrets.</p></div>
+            <div class="faq"><h3>Why does Base64 encoding increase data size?</h3><p>Base64 encoding represents every 3 bytes of input as 4 ASCII characters, resulting in approximately 33% larger output. This overhead is the tradeoff for being able to safely transmit binary data through text-only channels like email, JSON, and URL parameters.</p></div>
+            <div class="faq"><h3>How do I decode Base64 in JavaScript?</h3><p>Use the built-in atob() function to decode Base64 to a string: let decoded = atob('SGVsbG8gV29ybGQ='); For encoding, use btoa(): let encoded = btoa('Hello World'); For Unicode text, use TextEncoder/TextDecoder with Uint8Array conversion.</p></div>
+            <div class="faq"><h3>What are common uses of Base64 encoding?</h3><p>Common uses include embedding small images as data URIs in HTML/CSS, encoding file attachments in email (MIME), transmitting binary data in JSON APIs, encoding authentication credentials in HTTP Basic Auth headers, and storing binary blobs in text-based configuration files.</p></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://austinkc91.github.io/dev-tools/">Dev Tools Hub</a>
+                <a href="json-formatter.html">JSON Formatter</a>
+                <a href="regex-tester.html">Regex Tester</a>
+                <a href="color-picker.html">Color Picker</a>
+                <a href="gradient-generator.html">Gradient Generator</a>
+                <a href="base64-encoder.html">Base64 Encoder</a>
+            </div>
+            <div class="footer-meta">&copy; 2026 DevTools Suite. Free developer tools, no tracking, no ads.</div>
+            <div class="privacy-badge">Your data stays in your browser</div>
+        </div>
+    </footer>
+
+    <script>
+        function updateStats() {
+            const text = document.getElementById('textInput').value;
+            const b64 = document.getElementById('base64Input').value;
+            document.getElementById('textLen').textContent = text.length + ' characters';
+            document.getElementById('textBytes').textContent = new Blob([text]).size + ' bytes';
+            document.getElementById('b64Len').textContent = b64.length + ' characters';
+            const ratio = text.length > 0 ? (b64.length / text.length).toFixed(2) : '1.33';
+            document.getElementById('b64Ratio').textContent = ratio + 'x ratio';
+        }
+        function encodeB64() {
+            const text = document.getElementById('textInput').value;
+            const errEl = document.getElementById('errorMsg');
+            errEl.textContent = '';
+            if (!text) { errEl.textContent = 'Please enter some text to encode.'; return; }
+            try {
+                const encoded = btoa(unescape(encodeURIComponent(text)));
+                document.getElementById('base64Input').value = encoded;
+                updateStats();
+            } catch (e) {
+                errEl.textContent = 'Encoding error: ' + e.message;
+            }
+        }
+        function decodeB64() {
+            const b64 = document.getElementById('base64Input').value.trim();
+            const errEl = document.getElementById('errorMsg');
+            errEl.textContent = '';
+            if (!b64) { errEl.textContent = 'Please enter a Base64 string to decode.'; return; }
+            try {
+                const decoded = decodeURIComponent(escape(atob(b64)));
+                document.getElementById('textInput').value = decoded;
+                updateStats();
+            } catch (e) {
+                errEl.textContent = 'Invalid Base64 string: ' + e.message;
+            }
+        }
+        function copyEncoded() {
+            const v = document.getElementById('base64Input').value;
+            if (v) navigator.clipboard.writeText(v);
+        }
+        function copyDecoded() {
+            const v = document.getElementById('textInput').value;
+            if (v) navigator.clipboard.writeText(v);
+        }
+        function clearAll() {
+            document.getElementById('textInput').value = '';
+            document.getElementById('base64Input').value = '';
+            document.getElementById('errorMsg').textContent = '';
+            updateStats();
+        }
+        document.getElementById('textInput').addEventListener('input', updateStats);
+        document.getElementById('base64Input').addEventListener('input', updateStats);
+    </script>
+    <script data-goatcounter="https://textforge-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
