@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Gradient Generator Online Free - Linear & Radial Gradients</title>
+    <meta name="description" content="Free CSS gradient generator. Create beautiful linear and radial gradients with a visual editor. Copy ready-to-use CSS code instantly.">
+    <link rel="canonical" href="https://austinkc91.github.io/dev-tools/gradient-generator.html">
+    <meta property="og:title" content="CSS Gradient Generator Online Free">
+    <meta property="og:description" content="Create beautiful CSS gradients with a visual editor. Copy ready-to-use CSS code instantly.">
+    <meta property="og:url" content="https://austinkc91.github.io/dev-tools/gradient-generator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://austinkc91.github.io/dev-tools/og-gradient-generator.png">
+    <meta name="keywords" content="css gradient generator, gradient maker, css gradient, linear gradient generator, radial gradient, css background gradient">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CSS Gradient Generator Online Free",
+        "url": "https://austinkc91.github.io/dev-tools/gradient-generator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free CSS gradient generator with visual editor. Create linear and radial gradients and copy the CSS."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I create a CSS gradient?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Use the CSS background property with the linear-gradient() or radial-gradient() function. For example: background: linear-gradient(90deg, #e94560, #0f3460); creates a horizontal gradient from red to blue. You can add multiple color stops and control the angle or direction." }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between linear and radial gradients?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A linear gradient transitions colors along a straight line (horizontal, vertical, or at any angle). A radial gradient transitions colors outward from a center point in a circular or elliptical shape. Linear gradients are more common for backgrounds, while radial gradients are useful for spotlight effects." }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I use more than two colors in a CSS gradient?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes, CSS gradients support unlimited color stops. For example: linear-gradient(90deg, red, orange, yellow, green, blue) creates a rainbow effect. You can also control where each color stop begins using percentage values." }
+            },
+            {
+                "@type": "Question",
+                "name": "Are CSS gradients supported in all browsers?",
+                "acceptedAnswer": { "@type": "Answer", "text": "CSS gradients are supported in all modern browsers including Chrome, Firefox, Safari, Edge, and Opera. They have had widespread support since 2013. Vendor prefixes (-webkit-) are no longer needed for current browser versions." }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I make a gradient background cover the full page?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Set the gradient on the body or html element with min-height: 100vh and background-attachment: fixed. This ensures the gradient covers the viewport and does not repeat when scrolling. Example: body { background: linear-gradient(135deg, #1a1a2e, #16213e); min-height: 100vh; }" }
+            }
+        ]
+    }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
+        a { color: #e94560; text-decoration: none; } a:hover { text-decoration: underline; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        header { background: #16213e; border-bottom: 2px solid #0f3460; padding: 16px 0; }
+        header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.2rem; font-weight: 700; color: #fff; } .logo span { color: #e94560; }
+        nav a { color: #aaa; margin-left: 18px; font-size: 0.9rem; } nav a:hover { color: #e94560; }
+        .hero { text-align: center; padding: 48px 0 32px; }
+        h1 { font-size: 2rem; color: #fff; margin-bottom: 12px; }
+        .hero p { font-size: 1.1rem; color: #aaa; max-width: 600px; margin: 0 auto; }
+        .tool-card { background: #16213e; border-radius: 12px; padding: 24px; margin-bottom: 32px; border: 1px solid #0f3460; }
+        .gradient-preview { width: 100%; height: 180px; border-radius: 10px; border: 2px solid #0f3460; margin-bottom: 18px; }
+        .controls { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+        .control-group { display: flex; flex-direction: column; gap: 4px; }
+        .control-group label { font-size: 0.8rem; color: #aaa; }
+        .control-group select, .control-group input[type="number"] { background: #1a1a2e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 6px; padding: 8px 10px; font-size: 0.9rem; }
+        .control-group input[type="color"] { width: 50px; height: 36px; border: none; background: none; cursor: pointer; }
+        .css-output { width: 100%; background: #1a1a2e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; font-family: 'Courier New', monospace; font-size: 0.85rem; min-height: 60px; resize: vertical; }
+        .btn-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+        .btn { background: #e94560; color: #fff; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; } .btn:hover { opacity: 0.88; }
+        .btn-secondary { background: #0f3460; }
+        .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+        .preset { width: 48px; height: 48px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; } .preset:hover { border-color: #e94560; }
+        .seo-content { padding: 32px 0; }
+        .seo-content h2 { font-size: 1.4rem; color: #fff; margin-bottom: 12px; }
+        .seo-content p, .seo-content li { color: #bbb; margin-bottom: 10px; }
+        .seo-content ul { padding-left: 20px; }
+        .faq-section { padding: 24px 0 40px; }
+        .faq-section h2 { font-size: 1.4rem; color: #fff; margin-bottom: 16px; }
+        .faq { background: #16213e; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; border: 1px solid #0f3460; }
+        .faq h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+        .faq p { font-size: 0.9rem; color: #bbb; }
+        footer { background: #16213e; border-top: 2px solid #0f3460; padding: 28px 0; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 14px; }
+        .footer-links a { color: #aaa; font-size: 0.85rem; } .footer-links a:hover { color: #e94560; }
+        .footer-meta { color: #666; font-size: 0.8rem; }
+        .privacy-badge { display: inline-block; background: #0f3460; color: #aaa; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; margin-top: 10px; }
+        .cta-banner { background: #0f3460; border-radius: 10px; padding: 24px; text-align: center; margin: 24px 0; }
+        .cta-banner h2 { color: #fff; font-size: 1.2rem; margin-bottom: 8px; }
+        .cta-banner p { color: #aaa; margin-bottom: 14px; }
+        @media (max-width: 600px) { h1 { font-size: 1.5rem; } .gradient-preview { height: 120px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><span>Dev</span>Tools</div>
+            <nav>
+                <a href="https://austinkc91.github.io/dev-tools/">All Tools</a>
+                <a href="json-formatter.html">JSON Formatter</a>
+                <a href="color-picker.html">Color Picker</a>
+                <a href="base64-encoder.html">Base64</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>CSS Gradient Generator Online Free</h1>
+            <p>Create stunning linear and radial CSS gradients with a visual editor. Copy production-ready code instantly.</p>
+        </section>
+
+        <section class="tool-card">
+            <div class="gradient-preview" id="gradientPreview"></div>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Type</label>
+                    <select id="gradType" onchange="updateGradient()">
+                        <option value="linear">Linear</option>
+                        <option value="radial">Radial</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Angle</label>
+                    <input type="number" id="gradAngle" value="135" min="0" max="360" onchange="updateGradient()">
+                </div>
+                <div class="control-group">
+                    <label>Color 1</label>
+                    <input type="color" id="color1" value="#e94560" onchange="updateGradient()">
+                </div>
+                <div class="control-group">
+                    <label>Color 2</label>
+                    <input type="color" id="color2" value="#0f3460" onchange="updateGradient()">
+                </div>
+                <div class="control-group">
+                    <label>Color 3 (optional)</label>
+                    <input type="color" id="color3" value="#1a1a2e" onchange="updateGradient()">
+                </div>
+            </div>
+            <label style="font-size:0.85rem;color:#aaa;display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+                <input type="checkbox" id="useColor3" onchange="updateGradient()"> Use third color
+            </label>
+            <textarea class="css-output" id="cssOutput" readonly></textarea>
+            <div class="btn-row">
+                <button class="btn" onclick="copyCSS()">Copy CSS</button>
+                <button class="btn btn-secondary" onclick="randomGradient()">Random Gradient</button>
+            </div>
+            <div class="presets" id="presets"></div>
+        </section>
+
+        <div class="cta-banner">
+            <h2>Explore the Full Developer Tools Suite</h2>
+            <p>JSON formatter, regex tester, color picker, Base64 encoder, and more.</p>
+            <a href="https://austinkc91.github.io/dev-tools/" class="btn">Open Full Dev Tools Suite</a>
+        </div>
+
+        <section class="seo-content">
+            <h2>Build Beautiful CSS Gradients Without Writing Code</h2>
+            <p>CSS gradients are one of the most effective ways to add depth and visual interest to your web designs. They eliminate the need for gradient image files, reducing page load time while giving you pixel-perfect control over colors and transitions. However, writing gradient CSS by hand can be tedious, especially when you need to experiment with multiple color stops and angles.</p>
+            <p>Our free CSS gradient generator gives you a visual editor that updates in real time as you adjust colors, angles, and gradient types. Once you have the perfect gradient, copy the production-ready CSS with one click. The generated code works in all modern browsers without vendor prefixes.</p>
+            <h2>What You Can Create</h2>
+            <ul>
+                <li><strong>Linear Gradients</strong> — Smooth color transitions along any angle, perfect for backgrounds, hero sections, and buttons</li>
+                <li><strong>Radial Gradients</strong> — Circular color transitions that emanate from a center point, great for spotlight and glow effects</li>
+                <li><strong>Multi-Stop Gradients</strong> — Add a third color for more complex and nuanced transitions</li>
+                <li><strong>Preset Gallery</strong> — Start from curated gradient presets and customize to your needs</li>
+            </ul>
+            <p>From subtle background washes to bold hero section gradients, this tool helps you create exactly the right look. Use the random button to discover unexpected color combinations, or start from a preset and fine-tune the colors to match your brand. Every gradient you create is pure CSS with no dependencies.</p>
+        </section>
+
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq"><h3>How do I create a CSS gradient?</h3><p>Use the CSS background property with the linear-gradient() or radial-gradient() function. For example: background: linear-gradient(90deg, #e94560, #0f3460); creates a horizontal gradient from red to blue. You can add multiple color stops and control the angle or direction.</p></div>
+            <div class="faq"><h3>What is the difference between linear and radial gradients?</h3><p>A linear gradient transitions colors along a straight line at any angle. A radial gradient transitions colors outward from a center point in a circular or elliptical shape. Linear gradients are more common for backgrounds, while radial gradients are useful for spotlight effects.</p></div>
+            <div class="faq"><h3>Can I use more than two colors in a CSS gradient?</h3><p>Yes, CSS gradients support unlimited color stops. For example: linear-gradient(90deg, red, orange, yellow, green, blue) creates a rainbow effect. You can also control where each color stop begins using percentage values.</p></div>
+            <div class="faq"><h3>Are CSS gradients supported in all browsers?</h3><p>CSS gradients are supported in all modern browsers including Chrome, Firefox, Safari, Edge, and Opera. They have had widespread support since 2013. Vendor prefixes (-webkit-) are no longer needed for current browser versions.</p></div>
+            <div class="faq"><h3>How do I make a gradient background cover the full page?</h3><p>Set the gradient on the body or html element with min-height: 100vh and background-attachment: fixed. This ensures the gradient covers the viewport and does not repeat when scrolling.</p></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://austinkc91.github.io/dev-tools/">Dev Tools Hub</a>
+                <a href="json-formatter.html">JSON Formatter</a>
+                <a href="regex-tester.html">Regex Tester</a>
+                <a href="color-picker.html">Color Picker</a>
+                <a href="gradient-generator.html">Gradient Generator</a>
+                <a href="base64-encoder.html">Base64 Encoder</a>
+            </div>
+            <div class="footer-meta">&copy; 2026 DevTools Suite. Free developer tools, no tracking, no ads.</div>
+            <div class="privacy-badge">Your data stays in your browser</div>
+        </div>
+    </footer>
+
+    <script>
+        const presetData = [
+            ['#e94560','#0f3460',135], ['#667eea','#764ba2',135], ['#f093fb','#f5576c',135],
+            ['#4facfe','#00f2fe',135], ['#43e97b','#38f9d7',135], ['#fa709a','#fee140',135],
+            ['#a18cd1','#fbc2eb',135], ['#fccb90','#d57eeb',135], ['#e0c3fc','#8ec5fc',135],
+            ['#f5af19','#f12711',135]
+        ];
+        function updateGradient() {
+            const type = document.getElementById('gradType').value;
+            const angle = document.getElementById('gradAngle').value;
+            const c1 = document.getElementById('color1').value;
+            const c2 = document.getElementById('color2').value;
+            const c3 = document.getElementById('color3').value;
+            const use3 = document.getElementById('useColor3').checked;
+            const colors = use3 ? `${c1}, ${c2}, ${c3}` : `${c1}, ${c2}`;
+            let css;
+            if (type === 'linear') {
+                css = `background: linear-gradient(${angle}deg, ${colors});`;
+            } else {
+                css = `background: radial-gradient(circle, ${colors});`;
+            }
+            document.getElementById('gradientPreview').style.cssText = css;
+            document.getElementById('cssOutput').value = css;
+        }
+        function copyCSS() {
+            navigator.clipboard.writeText(document.getElementById('cssOutput').value);
+        }
+        function randomGradient() {
+            const rh = () => '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+            document.getElementById('color1').value = rh();
+            document.getElementById('color2').value = rh();
+            document.getElementById('gradAngle').value = Math.floor(Math.random() * 360);
+            updateGradient();
+        }
+        function loadPresets() {
+            const el = document.getElementById('presets');
+            presetData.forEach(([c1, c2, angle]) => {
+                const div = document.createElement('div');
+                div.className = 'preset';
+                div.style.background = `linear-gradient(${angle}deg, ${c1}, ${c2})`;
+                div.onclick = () => {
+                    document.getElementById('color1').value = c1;
+                    document.getElementById('color2').value = c2;
+                    document.getElementById('gradAngle').value = angle;
+                    document.getElementById('useColor3').checked = false;
+                    updateGradient();
+                };
+                el.appendChild(div);
+            });
+        }
+        loadPresets();
+        updateGradient();
+    </script>
+    <script data-goatcounter="https://textforge-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
