@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter Online Free - Validate, Beautify & Minify JSON</title>
+    <meta name="description" content="Free online JSON formatter, validator, and beautifier. Format, validate, and minify JSON data instantly in your browser. No signup required.">
+    <link rel="canonical" href="https://austinkc91.github.io/dev-tools/json-formatter.html">
+    <meta property="og:title" content="JSON Formatter Online Free - Validate & Beautify JSON">
+    <meta property="og:description" content="Free online JSON formatter, validator, and beautifier. Format JSON data instantly in your browser.">
+    <meta property="og:url" content="https://austinkc91.github.io/dev-tools/json-formatter.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://austinkc91.github.io/dev-tools/og-json-formatter.png">
+    <meta name="keywords" content="json formatter, json validator, json beautifier, format json online, json minifier, json pretty print, json lint">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "JSON Formatter Online Free",
+        "url": "https://austinkc91.github.io/dev-tools/json-formatter.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "description": "Free online JSON formatter, validator, and beautifier. Format, validate, and minify JSON data instantly."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a JSON formatter?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A JSON formatter is a tool that takes raw or minified JSON data and reformats it with proper indentation, line breaks, and spacing to make it human-readable. It can also validate whether the JSON syntax is correct."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I validate JSON online?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Paste your JSON into the input field and click Format. The tool will parse your JSON and either display it formatted correctly or show you the exact error and line number where the syntax is invalid."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between JSON beautify and minify?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Beautifying JSON adds indentation and line breaks to make it readable for humans. Minifying JSON removes all unnecessary whitespace to reduce file size, which is ideal for production APIs and network transfer."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is this JSON formatter safe to use with sensitive data?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. This tool runs entirely in your browser. Your JSON data is never sent to any server, making it completely safe for sensitive or private data."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What are common JSON syntax errors?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Common JSON errors include trailing commas after the last item in an array or object, using single quotes instead of double quotes, missing quotes around property names, and using comments (JSON does not support comments)."
+                }
+            }
+        ]
+    }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
+        a { color: #e94560; text-decoration: none; } a:hover { text-decoration: underline; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        header { background: #16213e; border-bottom: 2px solid #0f3460; padding: 16px 0; }
+        header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.2rem; font-weight: 700; color: #fff; }
+        .logo span { color: #e94560; }
+        nav a { color: #aaa; margin-left: 18px; font-size: 0.9rem; } nav a:hover { color: #e94560; }
+        .hero { text-align: center; padding: 48px 0 32px; }
+        h1 { font-size: 2rem; color: #fff; margin-bottom: 12px; }
+        .hero p { font-size: 1.1rem; color: #aaa; max-width: 600px; margin: 0 auto; }
+        .tool-card { background: #16213e; border-radius: 12px; padding: 24px; margin-bottom: 32px; border: 1px solid #0f3460; }
+        .tool-row { display: flex; gap: 16px; flex-wrap: wrap; }
+        .tool-row textarea { flex: 1; min-width: 260px; min-height: 220px; background: #1a1a2e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; font-family: 'Courier New', monospace; font-size: 0.85rem; resize: vertical; }
+        .btn-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+        .btn { background: #e94560; color: #fff; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; } .btn:hover { opacity: 0.88; }
+        .btn-secondary { background: #0f3460; }
+        .error-msg { color: #e94560; font-size: 0.85rem; margin-top: 6px; min-height: 1.2em; }
+        .seo-content { padding: 32px 0; }
+        .seo-content h2 { font-size: 1.4rem; color: #fff; margin-bottom: 12px; }
+        .seo-content p, .seo-content li { color: #bbb; margin-bottom: 10px; }
+        .seo-content ul { padding-left: 20px; }
+        .faq-section { padding: 24px 0 40px; }
+        .faq-section h2 { font-size: 1.4rem; color: #fff; margin-bottom: 16px; }
+        .faq { background: #16213e; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; border: 1px solid #0f3460; }
+        .faq h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+        .faq p { font-size: 0.9rem; color: #bbb; }
+        footer { background: #16213e; border-top: 2px solid #0f3460; padding: 28px 0; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 14px; }
+        .footer-links a { color: #aaa; font-size: 0.85rem; } .footer-links a:hover { color: #e94560; }
+        .footer-meta { color: #666; font-size: 0.8rem; }
+        .privacy-badge { display: inline-block; background: #0f3460; color: #aaa; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; margin-top: 10px; }
+        .cta-banner { background: #0f3460; border-radius: 10px; padding: 24px; text-align: center; margin: 24px 0; }
+        .cta-banner h2 { color: #fff; font-size: 1.2rem; margin-bottom: 8px; }
+        .cta-banner p { color: #aaa; margin-bottom: 14px; }
+        @media (max-width: 600px) { h1 { font-size: 1.5rem; } .tool-row textarea { min-height: 160px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><span>Dev</span>Tools</div>
+            <nav>
+                <a href="https://austinkc91.github.io/dev-tools/">All Tools</a>
+                <a href="regex-tester.html">Regex Tester</a>
+                <a href="color-picker.html">Color Picker</a>
+                <a href="base64-encoder.html">Base64</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>JSON Formatter Online Free</h1>
+            <p>Validate, beautify, and minify JSON instantly in your browser. No signup, no data sent to servers.</p>
+        </section>
+
+        <section class="tool-card">
+            <div class="tool-row">
+                <textarea id="jsonInput" placeholder='Paste your JSON here...&#10;&#10;{"name":"John","age":30,"hobbies":["coding","hiking"]}'></textarea>
+                <textarea id="jsonOutput" placeholder="Formatted output will appear here..." readonly></textarea>
+            </div>
+            <div class="btn-row">
+                <button class="btn" onclick="formatJSON()">Format / Validate</button>
+                <button class="btn btn-secondary" onclick="minifyJSON()">Minify</button>
+                <button class="btn btn-secondary" onclick="copyOutput()">Copy Output</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+            </div>
+            <div class="error-msg" id="errorMsg"></div>
+        </section>
+
+        <div class="cta-banner">
+            <h2>Need More Developer Tools?</h2>
+            <p>Access the full suite with regex tester, color picker, gradient generator, and more.</p>
+            <a href="https://austinkc91.github.io/dev-tools/" class="btn">Open Full Dev Tools Suite</a>
+        </div>
+
+        <section class="seo-content">
+            <h2>Why Use an Online JSON Formatter?</h2>
+            <p>JSON (JavaScript Object Notation) has become the universal data interchange format for web APIs, configuration files, and databases. When working with raw API responses or minified JSON payloads, reading and debugging the data can be extremely difficult without proper formatting. Our free JSON formatter solves this problem instantly.</p>
+            <p>This browser-based JSON beautifier parses your JSON data and outputs it with clean indentation, making nested objects and arrays easy to read. It also doubles as a <strong>JSON validator</strong> — if your data contains syntax errors like trailing commas, missing brackets, or incorrect quoting, the tool pinpoints the exact issue so you can fix it quickly.</p>
+            <h2>Key Features</h2>
+            <ul>
+                <li><strong>JSON Beautifier</strong> — Formats minified JSON with 2-space indentation for easy reading</li>
+                <li><strong>JSON Validator</strong> — Catches syntax errors and reports the exact position of the problem</li>
+                <li><strong>JSON Minifier</strong> — Strips whitespace for compact, production-ready output</li>
+                <li><strong>100% Client-Side</strong> — Your data never leaves your browser, keeping it private and secure</li>
+                <li><strong>No Installation Required</strong> — Works on any device with a modern web browser</li>
+            </ul>
+            <p>Whether you are debugging a REST API response, editing a configuration file, or learning JSON syntax for the first time, this tool makes the process fast and painless. Bookmark this page and use it whenever you need to format JSON online for free.</p>
+        </section>
+
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq"><h3>What is a JSON formatter?</h3><p>A JSON formatter is a tool that takes raw or minified JSON data and reformats it with proper indentation, line breaks, and spacing to make it human-readable. It can also validate whether the JSON syntax is correct.</p></div>
+            <div class="faq"><h3>How do I validate JSON online?</h3><p>Paste your JSON into the input field and click Format. The tool will parse your JSON and either display it formatted correctly or show you the exact error and line number where the syntax is invalid.</p></div>
+            <div class="faq"><h3>What is the difference between JSON beautify and minify?</h3><p>Beautifying JSON adds indentation and line breaks to make it readable for humans. Minifying JSON removes all unnecessary whitespace to reduce file size, which is ideal for production APIs and network transfer.</p></div>
+            <div class="faq"><h3>Is this JSON formatter safe to use with sensitive data?</h3><p>Yes. This tool runs entirely in your browser. Your JSON data is never sent to any server, making it completely safe for sensitive or private data.</p></div>
+            <div class="faq"><h3>What are common JSON syntax errors?</h3><p>Common JSON errors include trailing commas after the last item in an array or object, using single quotes instead of double quotes, missing quotes around property names, and using comments (JSON does not support comments).</p></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://austinkc91.github.io/dev-tools/">Dev Tools Hub</a>
+                <a href="json-formatter.html">JSON Formatter</a>
+                <a href="regex-tester.html">Regex Tester</a>
+                <a href="color-picker.html">Color Picker</a>
+                <a href="gradient-generator.html">Gradient Generator</a>
+                <a href="base64-encoder.html">Base64 Encoder</a>
+            </div>
+            <div class="footer-meta">&copy; 2026 DevTools Suite. Free developer tools, no tracking, no ads.</div>
+            <div class="privacy-badge">Your data stays in your browser</div>
+        </div>
+    </footer>
+
+    <script>
+        function formatJSON() {
+            const input = document.getElementById('jsonInput').value.trim();
+            const errEl = document.getElementById('errorMsg');
+            const output = document.getElementById('jsonOutput');
+            errEl.textContent = '';
+            if (!input) { errEl.textContent = 'Please paste some JSON first.'; return; }
+            try {
+                const parsed = JSON.parse(input);
+                output.value = JSON.stringify(parsed, null, 2);
+            } catch (e) {
+                errEl.textContent = 'Invalid JSON: ' + e.message;
+                output.value = '';
+            }
+        }
+        function minifyJSON() {
+            const input = document.getElementById('jsonInput').value.trim();
+            const errEl = document.getElementById('errorMsg');
+            const output = document.getElementById('jsonOutput');
+            errEl.textContent = '';
+            if (!input) { errEl.textContent = 'Please paste some JSON first.'; return; }
+            try {
+                const parsed = JSON.parse(input);
+                output.value = JSON.stringify(parsed);
+            } catch (e) {
+                errEl.textContent = 'Invalid JSON: ' + e.message;
+                output.value = '';
+            }
+        }
+        function copyOutput() {
+            const output = document.getElementById('jsonOutput');
+            if (output.value) { navigator.clipboard.writeText(output.value); }
+        }
+        function clearAll() {
+            document.getElementById('jsonInput').value = '';
+            document.getElementById('jsonOutput').value = '';
+            document.getElementById('errorMsg').textContent = '';
+        }
+    </script>
+    <script data-goatcounter="https://textforge-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

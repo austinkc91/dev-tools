@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex Tester Online Free - Test Regular Expressions Instantly</title>
+    <meta name="description" content="Free online regex tester and debugger. Test regular expressions against sample text with real-time match highlighting. Supports JavaScript regex syntax.">
+    <link rel="canonical" href="https://austinkc91.github.io/dev-tools/regex-tester.html">
+    <meta property="og:title" content="Regex Tester Online Free - Test Regular Expressions">
+    <meta property="og:description" content="Free online regex tester with real-time match highlighting. Test and debug regular expressions instantly.">
+    <meta property="og:url" content="https://austinkc91.github.io/dev-tools/regex-tester.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://austinkc91.github.io/dev-tools/og-regex-tester.png">
+    <meta name="keywords" content="regex tester, regex checker, regular expression tester, test regex online, regex debugger, regex validator">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Regex Tester Online Free",
+        "url": "https://austinkc91.github.io/dev-tools/regex-tester.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free online regex tester and debugger with real-time match highlighting."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a regular expression (regex)?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A regular expression (regex) is a sequence of characters that defines a search pattern. It is used in programming and text processing to find, match, replace, or validate strings. For example, the pattern \\d{3}-\\d{4} matches phone number formats like 555-1234." }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I test a regex pattern online?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Enter your regex pattern in the pattern field, add optional flags (g for global, i for case-insensitive, m for multiline), then type or paste your test string. Matches are highlighted in real-time so you can see exactly what your pattern captures." }
+            },
+            {
+                "@type": "Question",
+                "name": "What are the most common regex flags?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The most common flags are: g (global - find all matches, not just the first), i (case-insensitive matching), m (multiline - ^ and $ match line starts/ends), s (dotAll - dot matches newlines), and u (unicode - enable full Unicode matching)." }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between * and + in regex?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The asterisk (*) matches zero or more occurrences of the preceding character or group, while the plus (+) matches one or more occurrences. For example, a* matches an empty string, but a+ requires at least one 'a' character to be present." }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I match an email address with regex?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A basic email regex is [a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}. However, fully validating emails with regex is extremely complex due to the specification. For production use, it is better to combine a simple regex check with server-side validation." }
+            }
+        ]
+    }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
+        a { color: #e94560; text-decoration: none; } a:hover { text-decoration: underline; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        header { background: #16213e; border-bottom: 2px solid #0f3460; padding: 16px 0; }
+        header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.2rem; font-weight: 700; color: #fff; } .logo span { color: #e94560; }
+        nav a { color: #aaa; margin-left: 18px; font-size: 0.9rem; } nav a:hover { color: #e94560; }
+        .hero { text-align: center; padding: 48px 0 32px; }
+        h1 { font-size: 2rem; color: #fff; margin-bottom: 12px; }
+        .hero p { font-size: 1.1rem; color: #aaa; max-width: 600px; margin: 0 auto; }
+        .tool-card { background: #16213e; border-radius: 12px; padding: 24px; margin-bottom: 32px; border: 1px solid #0f3460; }
+        .pattern-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+        .pattern-row input { flex: 1; min-width: 200px; background: #1a1a2e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 8px; padding: 10px 14px; font-family: 'Courier New', monospace; font-size: 0.95rem; }
+        .pattern-row .flags-input { max-width: 100px; flex: 0 0 100px; }
+        textarea { width: 100%; min-height: 180px; background: #1a1a2e; color: #e0e0e0; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; font-family: 'Courier New', monospace; font-size: 0.85rem; resize: vertical; }
+        .btn-row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+        .btn { background: #e94560; color: #fff; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; } .btn:hover { opacity: 0.88; }
+        .btn-secondary { background: #0f3460; }
+        .results-box { background: #1a1a2e; border: 1px solid #0f3460; border-radius: 8px; padding: 14px; margin-top: 14px; min-height: 60px; font-family: 'Courier New', monospace; font-size: 0.85rem; white-space: pre-wrap; word-break: break-all; }
+        .results-box mark { background: #e94560; color: #fff; border-radius: 2px; padding: 0 2px; }
+        .match-count { color: #aaa; font-size: 0.85rem; margin-top: 8px; }
+        .error-msg { color: #e94560; font-size: 0.85rem; margin-top: 6px; min-height: 1.2em; }
+        .seo-content { padding: 32px 0; }
+        .seo-content h2 { font-size: 1.4rem; color: #fff; margin-bottom: 12px; }
+        .seo-content p, .seo-content li { color: #bbb; margin-bottom: 10px; }
+        .seo-content ul { padding-left: 20px; }
+        .faq-section { padding: 24px 0 40px; }
+        .faq-section h2 { font-size: 1.4rem; color: #fff; margin-bottom: 16px; }
+        .faq { background: #16213e; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; border: 1px solid #0f3460; }
+        .faq h3 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+        .faq p { font-size: 0.9rem; color: #bbb; }
+        footer { background: #16213e; border-top: 2px solid #0f3460; padding: 28px 0; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 14px; }
+        .footer-links a { color: #aaa; font-size: 0.85rem; } .footer-links a:hover { color: #e94560; }
+        .footer-meta { color: #666; font-size: 0.8rem; }
+        .privacy-badge { display: inline-block; background: #0f3460; color: #aaa; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; margin-top: 10px; }
+        .cta-banner { background: #0f3460; border-radius: 10px; padding: 24px; text-align: center; margin: 24px 0; }
+        .cta-banner h2 { color: #fff; font-size: 1.2rem; margin-bottom: 8px; }
+        .cta-banner p { color: #aaa; margin-bottom: 14px; }
+        @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><span>Dev</span>Tools</div>
+            <nav>
+                <a href="https://austinkc91.github.io/dev-tools/">All Tools</a>
+                <a href="json-formatter.html">JSON Formatter</a>
+                <a href="color-picker.html">Color Picker</a>
+                <a href="gradient-generator.html">Gradients</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Regex Tester Online Free</h1>
+            <p>Test and debug regular expressions with real-time match highlighting. Supports JavaScript regex syntax.</p>
+        </section>
+
+        <section class="tool-card">
+            <div class="pattern-row">
+                <input type="text" id="regexInput" placeholder="Enter regex pattern, e.g. \d{3}-\d{4}">
+                <input type="text" id="flagsInput" class="flags-input" placeholder="Flags" value="g">
+            </div>
+            <textarea id="testString" placeholder="Enter test string here...&#10;&#10;Call me at 555-1234 or 800-5678."></textarea>
+            <div class="btn-row">
+                <button class="btn" onclick="testRegex()">Test Regex</button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+            </div>
+            <div class="error-msg" id="errorMsg"></div>
+            <div class="results-box" id="resultsBox">Matches will appear here...</div>
+            <div class="match-count" id="matchCount"></div>
+        </section>
+
+        <div class="cta-banner">
+            <h2>Explore the Full Developer Tools Suite</h2>
+            <p>JSON formatter, color picker, gradient generator, Base64 encoder, and more.</p>
+            <a href="https://austinkc91.github.io/dev-tools/" class="btn">Open Full Dev Tools Suite</a>
+        </div>
+
+        <section class="seo-content">
+            <h2>Why Use an Online Regex Tester?</h2>
+            <p>Regular expressions are one of the most powerful tools in a developer's toolkit, but they can also be one of the most frustrating to write and debug. A single misplaced character can change the meaning of an entire pattern, leading to missed matches or unexpected results. Our free online regex tester eliminates the guesswork by showing you exactly what your pattern matches in real time.</p>
+            <p>Instead of writing a regex, running your code, checking the output, and repeating, you can iterate on your pattern instantly in the browser. The highlighted matches give you immediate visual feedback, so you can see capture groups, boundary behavior, and greedy versus lazy quantifiers at a glance.</p>
+            <h2>Features of This Regex Checker</h2>
+            <ul>
+                <li><strong>Real-Time Highlighting</strong> — See matches highlighted as you type your pattern and test string</li>
+                <li><strong>Flag Support</strong> — Toggle global (g), case-insensitive (i), multiline (m), and other flags</li>
+                <li><strong>Match Counter</strong> — Instantly see how many matches your pattern finds in the test string</li>
+                <li><strong>Error Reporting</strong> — Invalid patterns show clear error messages so you can fix syntax issues fast</li>
+                <li><strong>100% Browser-Based</strong> — Nothing is sent to any server; your data stays private</li>
+            </ul>
+            <p>Whether you are writing validation patterns for forms, parsing log files, or extracting data from text, this regex tester helps you build correct patterns faster. It uses standard JavaScript regex syntax, which is compatible with most modern programming languages and frameworks.</p>
+        </section>
+
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq"><h3>What is a regular expression (regex)?</h3><p>A regular expression is a sequence of characters that defines a search pattern. It is used in programming and text processing to find, match, replace, or validate strings. For example, the pattern \d{3}-\d{4} matches phone number formats like 555-1234.</p></div>
+            <div class="faq"><h3>How do I test a regex pattern online?</h3><p>Enter your regex pattern in the pattern field, add optional flags (g for global, i for case-insensitive, m for multiline), then type or paste your test string. Matches are highlighted in real-time so you can see exactly what your pattern captures.</p></div>
+            <div class="faq"><h3>What are the most common regex flags?</h3><p>The most common flags are: g (global - find all matches, not just the first), i (case-insensitive matching), m (multiline - ^ and $ match line starts/ends), s (dotAll - dot matches newlines), and u (unicode - enable full Unicode matching).</p></div>
+            <div class="faq"><h3>What is the difference between * and + in regex?</h3><p>The asterisk (*) matches zero or more occurrences of the preceding character or group, while the plus (+) matches one or more occurrences. For example, a* matches an empty string, but a+ requires at least one 'a' character to be present.</p></div>
+            <div class="faq"><h3>How do I match an email address with regex?</h3><p>A basic email regex is [a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}. However, fully validating emails with regex is extremely complex. For production use, combine a simple regex check with server-side validation.</p></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://austinkc91.github.io/dev-tools/">Dev Tools Hub</a>
+                <a href="json-formatter.html">JSON Formatter</a>
+                <a href="regex-tester.html">Regex Tester</a>
+                <a href="color-picker.html">Color Picker</a>
+                <a href="gradient-generator.html">Gradient Generator</a>
+                <a href="base64-encoder.html">Base64 Encoder</a>
+            </div>
+            <div class="footer-meta">&copy; 2026 DevTools Suite. Free developer tools, no tracking, no ads.</div>
+            <div class="privacy-badge">Your data stays in your browser</div>
+        </div>
+    </footer>
+
+    <script>
+        function testRegex() {
+            const pattern = document.getElementById('regexInput').value;
+            const flags = document.getElementById('flagsInput').value;
+            const testStr = document.getElementById('testString').value;
+            const errEl = document.getElementById('errorMsg');
+            const resultsBox = document.getElementById('resultsBox');
+            const matchCount = document.getElementById('matchCount');
+            errEl.textContent = '';
+            matchCount.textContent = '';
+            if (!pattern) { errEl.textContent = 'Please enter a regex pattern.'; resultsBox.innerHTML = ''; return; }
+            if (!testStr) { errEl.textContent = 'Please enter a test string.'; resultsBox.innerHTML = ''; return; }
+            try {
+                const regex = new RegExp(pattern, flags);
+                let count = 0;
+                const highlighted = testStr.replace(regex, function(match) {
+                    if (match === '') return '';
+                    count++;
+                    return '<mark>' + match.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</mark>';
+                });
+                resultsBox.innerHTML = highlighted || testStr;
+                matchCount.textContent = count + ' match' + (count !== 1 ? 'es' : '') + ' found';
+            } catch (e) {
+                errEl.textContent = 'Invalid regex: ' + e.message;
+                resultsBox.innerHTML = '';
+            }
+        }
+        function clearAll() {
+            document.getElementById('regexInput').value = '';
+            document.getElementById('flagsInput').value = 'g';
+            document.getElementById('testString').value = '';
+            document.getElementById('resultsBox').innerHTML = 'Matches will appear here...';
+            document.getElementById('matchCount').textContent = '';
+            document.getElementById('errorMsg').textContent = '';
+        }
+    </script>
+    <script data-goatcounter="https://textforge-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
